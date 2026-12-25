@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juniper Street Cycles (sample site)</title>
+<meta name="description" content="Sample one-page website for a made-up bicycle repair shop.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#bfe3f5;--ink:#16243b;--red:#e4402f;--sun:#ffc93c;--road:#33415c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.04;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(38px,6vw,64px);max-width:11em}h2{font-size:clamp(30px,4vw,42px)}
+p{margin:0 0 1em;max-width:58ch}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.in{max-width:1140px;margin:auto}
+.note{background:var(--ink);color:#fff;text-align:center;padding:9px 16px;font-size:15px}
+.hero{background:var(--sky);padding-bottom:0;overflow:hidden}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-bottom:clamp(28px,5vw,60px);font-weight:600}
+nav b{font-size:22px;margin-right:auto}
+nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:14px 24px;border-radius:12px;text-decoration:none}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.scene{display:block;width:100vw;margin:0 calc(50% - 50vw);height:auto;min-height:230px}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
+.list li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:2px solid #dfe7ee}
+.list b{font-size:24px;white-space:nowrap}
+.list span small{display:block;font-size:16px;color:#4b5a73}
+.sun{background:var(--sun)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px 64px}
+table{border-collapse:collapse;width:100%;max-width:420px}td{padding:8px 0}td+td{text-align:right}tr.now{font-weight:800}
+footer{background:var(--ink);color:#fff}
+@media(prefers-reduced-motion:reduce){.wheel{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Sample site. This shop, its prices and its phone number are made up. <a href="../">Get one for $25</a></div>
+<header class="band hero"><div class="in">
+  <nav><b>Juniper Street Cycles</b><a href="#prices">Prices</a><a href="#hours">Hours</a><a href="#find">Find us</a></nav>
+  <h1>Bring it in broken. Ride it home.</h1>
+  <p>Repairs and tune-ups for every kind of bike. Most small jobs are done the same day.</p>
+  <a class="btn" href="tel:+15555550142">Call 555-555-0142</a>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A red bicycle on a road in front of hills">
+    <path d="M0 210Q180 110 380 190T760 170T1200 200V380H0Z" fill="#9fcfb4"/><path d="M0 260Q240 180 520 250T1200 235V380H0Z" fill="#6fb08c"/>
+    <path d="M0 322H1200V380H0Z" fill="#33415c"/><path d="M0 352H1200" stroke="#fff" stroke-width="5" stroke-dasharray="54 40"/>
+    <ellipse cx="620" cy="332" rx="210" ry="8" fill="#16243b" opacity=".45"/>
+    <g fill="none" stroke="#16243b" stroke-width="9"><g class="wheel"><circle cx="490" cy="250" r="78"/><path stroke-width="2.5" d="M412 250H568M490 172V328M435 195L545 305M545 195L435 305"/></g><g class="wheel"><circle cx="750" cy="250" r="78"/><path stroke-width="2.5" d="M672 250H828M750 172V328M695 195L805 305M805 195L695 305"/></g></g>
+    <path d="M490 250L560 138H704L608 250ZM560 138L608 250M704 138L750 250M697 118L704 138" fill="none" stroke="#e4402f" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M560 138L550 108M526 106H580" stroke="#16243b" stroke-width="11" stroke-linecap="round"/><path d="M697 118L690 92H728Q746 94 740 114" fill="none" stroke="#16243b" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="608" cy="250" r="17" fill="#ffc93c" stroke="#16243b" stroke-width="6"/><path d="M608 250L630 284M618 286H644" stroke="#16243b" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+</header>
+<main>
+<section class="band" id="prices"><div class="in"><h2>What it costs</h2>
+  <ul class="list">
+    <li><span>Flat fixed<small>New tube included</small></span><b>$18</b></li>
+    <li><span>Brake adjustment<small>Front and back</small></span><b>$25</b></li>
+    <li><span>Gear adjustment<small>So it shifts cleanly again</small></span><b>$25</b></li>
+    <li><span>Full tune-up<small>Brakes, gears, bolts and wheels</small></span><b>$80</b></li>
+  </ul></div></section>
+<section class="band sun"><div class="in two">
+  <div id="hours"><h2>Opening hours</h2><table id="h"><tbody></tbody></table></div>
+  <div id="find"><h2>Find us</h2><p>14 Juniper Street, next to the bakery with the blue door. Roll your bike straight in, there is no step.</p><p>Not sure what is wrong with it? Bring it by and we will take a look for free.</p></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">Sample site by <a href="../">Koifa</a>. Juniper Street Cycles is not a real business.</div></footer>
+<script>
+{const d=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],h=['Closed','Closed','9 to 6','9 to 6','9 to 6','9 to 6','10 to 4'],n=new Date().getDay();
+document.querySelector('#h tbody').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i==n?' class="now"':''}><td>${d[i]}${i==n?' (today)':''}</td><td>${h[i]}</td></tr>`).join('')}
+</script>
+</body>
+</html>
