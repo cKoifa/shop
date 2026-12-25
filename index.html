@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koifa overlays and sites</title>
+<meta name="description" content="Custom animated stream overlays for $20 and one-page websites for $25. Try the live preview with your own channel name.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#ff5b35,#a92f12);--bg:light-dark(#fff,#17120f);--ink:light-dark(#1b1310,#fbf1ec);--soft:light-dark(#ffe3d9,#33211a);--btn:light-dark(#1b1310,#fbf1ec);--btnink:light-dark(#fff,#1b1310)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .5em;font-weight:800;font-stretch:115%}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1200px;margin:auto}
+.hero{background:var(--field);color:light-dark(#1b1310,#fff)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+a.btn{display:inline-block;background:var(--btn);color:var(--btnink);padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700}
+a.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.stage{--a:#ffd23f;--b:#12343b;--c:#fff;container-type:inline-size;position:relative;aspect-ratio:16/9;background:var(--b);color:var(--c);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px #0005}
+.stage[data-t=mint]{--a:#0f5c4a;--b:#bff3dc;--c:#0b2f27}
+.stage[data-t=ember]{--a:#ff4f3a;--b:#2a0f12;--c:#ffeadb}
+.stage[data-t=paper]{--a:#2447ff;--b:#f3f0e8;--c:#15161c}
+.disc{position:absolute;width:70cqw;height:70cqw;border-radius:50%;background:var(--a);right:-24cqw;top:-22cqw;animation:drift 9s ease-in-out infinite alternate}
+.bar{position:absolute;left:-10cqw;bottom:9cqw;width:120cqw;height:3cqw;background:var(--a);transform:rotate(-4deg);animation:slide 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-5cqw,4cqw)}}
+@keyframes slide{to{transform:rotate(-4deg) translateX(-7cqw)}}
+.say{position:absolute;left:6cqw;top:12cqw;width:60cqw;font-weight:800;font-stretch:115%;line-height:1}
+.say span{display:block;font-size:3.4cqw;font-weight:600;margin-bottom:1.5cqw}
+.say b{display:block;font-size:7cqw;overflow-wrap:anywhere}
+.say time{display:block;font-size:11cqw;margin-top:2cqw;font-variant-numeric:tabular-nums}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:16px;align-items:end}
+label{font-weight:600;display:grid;gap:5px}
+input{font:16px Archivo,sans-serif;padding:11px 13px;border:2px solid #1b1310;border-radius:10px;background:#fff;color:#1b1310;width:100%}
+.themes{display:flex;gap:8px}
+.themes button{width:44px;height:44px;border-radius:50%;border:3px solid #fff8;cursor:pointer}
+.themes button[aria-pressed=true]{border-color:#1b1310;box-shadow:0 0 0 2px #fff}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px)}
+.price{font-size:clamp(48px,7vw,76px);font-weight:900;font-stretch:115%;line-height:1;margin-bottom:.15em}
+li{margin-bottom:.35em}ul,ol{padding-left:1.2em;margin:0 0 1.3em}
+.soft{background:var(--soft)}
+footer{font-size:15px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <div>
+    <h1>Your stream, moving. $20.</h1>
+    <p>Custom animated overlays for OBS in your name and colours. Type your channel name and see the idea right now.</p>
+    <a class="btn" href="#order">Order one</a>
+  </div>
+  <div>
+    <div class="stage" id="stage" data-t="sun" role="img" aria-label="Live preview of a starting soon screen">
+      <div class="disc"></div><div class="bar"></div>
+      <div class="say"><span>Starting soon</span><b id="nm">Your channel</b><time id="ct">05:00</time></div>
+    </div>
+    <form onsubmit="return false">
+      <label>Channel name<input id="name" maxlength="22" autocomplete="off" placeholder="Your channel"></label>
+      <div class="themes" id="themes" role="group" aria-label="Colours"></div>
+    </form>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in offers">
+  <div><div class="price">$20</div><h3>Custom overlay set</h3>
+    <ul><li>Starting soon, be right back and ending screens</li><li>Webcam frame, goal bar and lower third</li><li>Your name, colours and wording</li><li>Runs from files on your PC, with no subscription</li><li>One round of changes</li></ul></div>
+  <div><div class="price">$25</div><h3>One-page website</h3>
+    <ul><li>For a small business, club, event or portfolio</li><li>Works on phones and computers</li><li>You get the files and can host them anywhere</li><li>Help putting it on free hosting</li><li>One round of changes</li></ul></div>
+</div></section>
+
+
+<section class="band" id="order"><div class="in offers">
+  <div><h2>How to order</h2>
+    <ol><li>Open a request and say what you want.</li><li>We agree on the details, date and payment first.</li><li>You get the files and one round of changes.</li></ol></div>
+  <div><h3>Start here</h3><p>Requests go through GitHub and are public, so leave out your address, email and payment details.</p>
+    <a class="btn" id="go" href="https://github.com/cKoifa/shop/issues/new?title=Order%20request&body=What%20I%20want%3A%0AColours%20or%20style%3A%0AWhen%20I%20need%20it%3A">Open a request</a></div>
+</div></section>
+</main>
+<footer class="band soft"><div class="in">Made by Koifa with AI tools, then checked before delivery. Not affiliated with OBS, Twitch, Microsoft or Google.</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),T={sun:['#ffd23f','#12343b'],mint:['#bff3dc','#0f5c4a'],ember:['#ff4f3a','#2a0f12'],paper:['#f3f0e8','#2447ff']};
+$('themes').innerHTML=Object.entries(T).map(([k,[a,b]])=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${k=='sun'}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join('');
+$('themes').onclick=e=>{const k=e.target.dataset.k;if(!k)return;$('stage').dataset.t=k;for(const b of $('themes').children)b.setAttribute('aria-pressed',b.dataset.k==k)};
+$('name').oninput=e=>{$('nm').textContent=e.target.value.trim()||'Your channel'};
+let s=300;setInterval(()=>{s=s?s-1:300;$('ct').textContent=String(s/60|0).padStart(2,0)+':'+String(s%60).padStart(2,0)},1000);
+}
+</script>
+</body>
+</html>
