@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free OBS countdown timer</title>
+<meta name="description" content="Free countdown timer for OBS. Count down from any length or to a clock time, set the text and colour, then paste the link as a Browser source. No account, no watermark.">
+<link rel="canonical" href="https://ckoifa.github.io/shop/free-obs-timer/">
+<meta property="og:title" content="Free OBS countdown timer">
+<meta property="og:description" content="Set the time, text and colour, then paste the link into OBS. No account, no watermark.">
+<meta property="og:image" content="https://ckoifa.github.io/shop/img/overlay-flap.jpg">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html.live,.live body{background:transparent;overflow:hidden;height:100%}
+body{margin:0;font:17px/1.5 system-ui,"Segoe UI",sans-serif;background:#fff;color:#1b1310}
+.timer{container-type:size;display:grid;place-content:center;text-align:center;font-weight:800;line-height:1.05;width:100%;height:100%;overflow:hidden;text-shadow:0 .04em .12em #000a}
+.timer span{font-size:min(6cqw,16cqh);overflow-wrap:anywhere}.timer b{font-size:min(24cqw,56cqh);font-variant-numeric:tabular-nums}.timer.done b{font-size:min(11cqw,30cqh);overflow-wrap:anywhere}
+#live{position:fixed;inset:0}
+.top{background:#ff5b35;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 .3em}h2{font-size:27px;line-height:1.1;margin:0 0 .5em}
+p{max-width:62ch;margin:0 0 1em}
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:24px}
+.screen{aspect-ratio:16/9;background:#12343b;border-radius:12px;overflow:hidden}
+form{display:grid;gap:12px;align-content:start}
+label{display:grid;gap:4px;font-weight:600}
+input,select{font:16px system-ui,sans-serif;padding:11px;border:2px solid #1b1310;border-radius:9px;width:100%;background:#fff;color:#1b1310}
+input[type=color]{height:46px;padding:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.btn{font:700 17px system-ui,sans-serif;background:#1b1310;color:#fff;border:0;border-radius:10px;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid #2447ff;outline-offset:2px}
+.band{padding:clamp(30px,4vw,56px) max(5vw,16px)}.more{background:#ffe3d9}
+.more img{width:100%;height:auto;border-radius:10px}
+#msg{min-height:1.5em;font-weight:600}
+</style>
+</head>
+<body>
+<div id="live" hidden></div>
+<div id="page">
+<header class="top"><div class="in">
+  <h1>Free OBS countdown timer</h1>
+  <p>Set it up here, copy the link and add it to OBS as a Browser source. No account and no watermark.</p>
+  <div class="tool">
+    <div><div class="screen" id="view"></div></div>
+    <form id="f">
+      <div class="row"><label>Count down<select id="mode"><option value="for">For a length</option><option value="to">To a clock time</option></select></label>
+      <label id="lt"><span>Length (min:sec)</span><input id="time" value="5:00" autocomplete="off"></label></div>
+      <label>Text above<input id="label" value="Starting soon" maxlength="60" autocomplete="off"></label>
+      <div class="row"><label>Text at zero<input id="end" value="Here we go" maxlength="60" autocomplete="off"></label><label>Colour<input id="color" type="color" value="#ffffff"></label></div>
+      <label>Your link<input id="link" readonly></label>
+      <button type="submit">Copy link</button><div id="msg" role="status"></div>
+    </form>
+  </div></div></header>
+<main>
+<section class="band"><div class="in"><h2>How to add it to OBS</h2>
+  <ol><li>In OBS, click + under Sources and choose Browser.</li><li>Paste the link into the URL field. Leave "Local file" unticked.</li><li>Set Width to 1280 and Height to 720.</li><li>Tick "Shutdown source when not visible" and "Refresh browser when scene becomes active" so a length starts again each time you show the scene.</li></ol>
+  <p>The background is transparent. A clock time uses the time on your PC, and rolls over to tomorrow if that time has already passed today when the page loads.</p></div></section>
+<section class="band more"><div class="in tool"><div><h2>Want the whole screen to look good?</h2><p>The overlay kit has four animated styles for starting soon, be right back and ending screens, plus a webcam frame, goal bar and ticker. It costs $5 once. A set made just for you is $20.</p><a class="btn" href="../#styles">See the overlays</a></div><img src="../img/overlay-paper.jpg" width="960" height="540" alt="Papercut style starting soon screen with a countdown"></div></section>
+</main></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+// "5" = minutes, "5:30" = min:sec, "1:05:00" = h:m:s; null when unreadable
+const secs=t=>{const m=String(t).trim().match(/^\d{1,3}(:[0-5]?\d){0,2}$/);if(!m)return null;const a=t.trim().split(':').map(Number);return a.length==1?a[0]*60:a.reduce((x,y)=>x*60+y,0)};
+const until=(t,now=new Date())=>{const m=String(t).match(/^([01]?\d|2[0-3]):([0-5]\d)$/);if(!m)return null;const d=new Date(now);d.setHours(+m[1],+m[2],0,0);if(d<=now)d.setDate(d.getDate()+1);return d-now};
+const show=s=>{const h=s/3600|0,p=n=>String(n).padStart(2,'0');return(h?h+':':'')+p((s%3600)/60|0)+':'+p(s%60)};
+console.assert(secs('5')==300&&secs('5:30')==330&&secs('1:05:00')==3900&&secs('x')===null&&secs('5:99')===null&&show(3900)=='1:05:00'&&until('19:30',new Date(2027,0,1,19,0))==18e5&&until('19:00',new Date(2027,0,1,19,30))==23.5*36e5,'timer self-check failed');
+let tick;
+const run=(box,q)=>{clearInterval(tick);const ms=q.has('to')?until(q.get('to')):(secs(q.get('for')??'5:00')??300)*1000,end=Date.now()+(ms??3e5);
+  const t=document.createElement('div'),l=document.createElement('span'),b=document.createElement('b');t.className='timer';t.append(l,b);box.replaceChildren(t);
+  const c=q.get('color')||'';t.style.color=/^[0-9a-f]{6}$/i.test(c)?'#'+c:'#fff';l.textContent=(q.get('label')??'').slice(0,60);
+  const draw=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));if(left)b.textContent=show(left);else{clearInterval(tick);t.classList.add('done');l.textContent='';b.textContent=(q.get('end')||'00:00').slice(0,60)}};draw();if(end>Date.now())tick=setInterval(draw,200)};
+const q=new URLSearchParams(location.search);
+if(q.has('for')||q.has('to')){document.documentElement.classList.add('live');$('page').hidden=true;$('live').hidden=false;run($('live'),q)}
+else{
+  const update=()=>{const to=$('mode').value=='to',v=$('time').value,ok=(to?until(v):secs(v))!==null;
+    $('time').setAttribute('aria-invalid',!ok);$('msg').textContent=ok?'':to?'Type a time like 19:30.':'Type a length like 5:00.';if(!ok)return false;
+    const p=new URLSearchParams({[to?'to':'for']:v.trim(),label:$('label').value,end:$('end').value,color:$('color').value.slice(1)});
+    $('link').value=location.origin+location.pathname+'?'+p;run($('view'),p);return true};
+  $('mode').onchange=()=>{const to=$('mode').value=='to';$('time').type=to?'time':'text';$('time').value=to?'19:30':'5:00';$('lt').firstElementChild.textContent=to?'Clock time':'Length (min:sec)';update()};
+  $('f').oninput=e=>{if(e.target.id!='mode'&&e.target.id!='link')update()};
+  $('f').onsubmit=async e=>{e.preventDefault();if(!update())return;try{await navigator.clipboard.writeText($('link').value);$('msg').textContent='Copied. Paste it into OBS.'}catch{$('link').select();$('msg').textContent='Press Ctrl+C to copy the link.'}};
+  update()}
+}
+</script>
+</body>
+</html>
